@@ -36,6 +36,7 @@ cite{display:block;margin-top:1rem;font:600 .78rem/1.3 "Avenir Next",Avenir,"Hel
 .navn{font:500 1.3rem/1.2 "EB Garamond",Georgia,serif;color:var(--vers);display:block}
 .hvem{font:400 .88rem/1.4 "Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;color:#66645e;display:block;margin-top:.2rem}
 .sang iframe{display:block;width:100%;height:175px;border:0;border-radius:12px}.sang a.hele{display:block;text-align:center;padding:.9rem 0;border:0;background:none;color:var(--gull);text-decoration:underline;font:500 1rem Avenir,Helvetica,sans-serif}h1{padding-bottom:2.2rem;font-size:clamp(1.75rem,7vw,2.7rem);line-height:1.2;max-width:44rem;margin-left:auto;margin-right:auto}h1+section{margin-top:0}section+.tekst{margin-top:2.2rem}
+.sang.spiller{box-sizing:border-box;width:calc(100% - 3rem);padding:1.1rem 1.2rem 1.2rem;background:#fff;border:1px solid #e6dfcf;border-radius:14px;text-align:center}.spiller p{margin:0;font-family:Avenir,Helvetica,sans-serif}.spiller .navn{font-size:1.1rem;font-weight:600;color:#2b2b2b}.spiller .artist{font-size:.92rem;color:#6b655a;margin-bottom:.8rem}.spiller .status{font-size:.92rem;color:#6b655a;padding:.9rem 0}.spiller audio{display:block;width:100%}.spiller [hidden]{display:none}
 footer{margin:3.4rem auto 0;max-width:36rem;padding:0 1.5rem;text-align:center;font:400 .8rem/1.5 "Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;color:#6f6c65}
 </style>
 </head>
@@ -49,7 +50,7 @@ footer{margin:3.4rem auto 0;max-width:36rem;padding:0 1.5rem;text-align:center;f
 <div class="tekst">
 <p>Hva er større enn det Jesus har gjort gjennom forsoningen og løftene han har gitt oss ved sitt ord? Vi har mye å være takknemlige for.</p>
 </div>
-<div class="sang"><iframe title="Hør How Great Thou Art" allow="autoplay *; encrypted-media *" src="https://embed.music.apple.com/no/album/6845780306?i=6845780307&amp;theme=light"></iframe></div>
+<div class="sang spiller" data-fil="sang-1.bin" data-type="audio/mp4"><p class="navn">How Great Thou Art</p><p class="artist">Garett &amp; Kate</p><p class="status" role="status">Laster sangen …</p><audio controls preload="auto" aria-label="How Great Thou Art" hidden></audio></div>
 <section>
 <img src="bibelen.jpg" width="1600" height="1067" alt="Maleri av en oppslått bibel ved Johannes 4, med gullskålen med vann ved siden av">
 </section>
@@ -63,21 +64,33 @@ footer{margin:3.4rem auto 0;max-width:36rem;padding:0 1.5rem;text-align:center;f
 <div class="tekst">
 <p>De sang før noe hadde forandret seg. Så skjedde det mektige ting.</p>
 </div>
-<div class="sang"><iframe title="Hør Holy Ground" allow="autoplay *; encrypted-media *" src="https://embed.music.apple.com/no/album/1716928382?i=1716929105&amp;theme=light"></iframe></div>
+<div class="sang spiller" data-fil="sang-2.bin" data-type="audio/mpeg"><p class="navn">Holy Ground</p><p class="artist">Charity Gayle</p><p class="status" role="status">Laster sangen …</p><audio controls preload="auto" aria-label="Holy Ground" hidden></audio></div>
 <section>
 <img src="stormen.jpg" width="1600" height="1067" alt="Maleri av Jesus og disiplene i en båt, med en stor bølge og uvær på den ene siden og rolig, gyllent vann på den andre">
 </section>
 <div class="tekst">
-<p>Noen dager blåser det rundt oss. Da er Guds ord det vi holder oss fast i.</p>
-<p>Disiplene var midt i stormen, og de hadde Jesus med i båten.</p>
+<p>Noen dager blåser det rundt oss. Da holder vi oss fast i Guds ord.</p>
+<p>Det blåste rundt disiplene også. Men Jesus var med i båten.</p>
 </div>
 <blockquote>«Og han stod opp og truet vinden, og til sjøen sa han: Ti, vær stille! Og vinden la seg, og det ble blikkstille.»<cite>Markus 4,39</cite></blockquote>
 <blockquote>«Men søk først Guds rike og hans rettferdighet, så skal dere få alt dette i tilgift!»<cite>Matteus 6,33</cite></blockquote>
 <div class="tekst">
 <p>Å holde fast på løftene er et valg. Vi kan finne roen, legge fra oss det som er utfordrende, og slippe taket. Han legger ting på plass. Han virker med sin Ånd i hverdagen vår.</p>
 </div>
-<div class="sang"><iframe title="Hør Holy Forever" allow="autoplay *; encrypted-media *" src="https://embed.music.apple.com/no/album/1754587469?i=1754587704&amp;theme=light"></iframe></div>
+<div class="sang spiller" data-fil="sang-3.bin" data-type="audio/mpeg"><p class="navn">Holy Forever</p><p class="artist">Bethel Music og Jenn Johnson</p><p class="status" role="status">Laster sangen …</p><audio controls preload="auto" aria-label="Holy Forever" hidden></audio></div>
 <footer></footer>
 </main>
+<script>(async()=>{
+const alle=[...document.querySelectorAll('.spiller')],vis=(s,t)=>{s.querySelector('.status').textContent=t};
+alle.forEach(s=>s.querySelector('audio').addEventListener('play',e=>alle.forEach(x=>{const a=x.querySelector('audio');if(a!==e.target)a.pause()})));
+const k=(location.hash.match(/^#([0-9a-f]{32})$/)||[])[1];
+if(!k){alle.forEach(s=>vis(s,'Åpne hele lenken du fikk, for å høre sangen.'));return}
+let key;try{key=await crypto.subtle.importKey('raw',Uint8Array.from(k.match(/../g),h=>parseInt(h,16)),'AES-CBC',false,['decrypt'])}catch(e){alle.forEach(s=>vis(s,'Sangen kan ikke spilles i denne nettleseren.'));return}
+for(const s of alle){try{
+const r=await fetch(s.dataset.fil);if(!r.ok)throw 0;const b=await r.arrayBuffer();
+const d=await crypto.subtle.decrypt({name:'AES-CBC',iv:b.slice(0,16)},key,b.slice(16));
+const a=s.querySelector('audio');a.src=URL.createObjectURL(new Blob([d],{type:s.dataset.type}));a.hidden=false;s.querySelector('.status').hidden=true
+}catch(e){vis(s,'Sangen ble ikke lastet. Prøv å åpne siden på nytt.')}}
+})();</script>
 </body>
 </html>
